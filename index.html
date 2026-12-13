@@ -41,7 +41,7 @@
       height: 100vh;
       display: flex;
       flex-direction: row;
-      padding: 10px;
+      padding: 8px;
       gap: 10px;
     }
 
@@ -52,9 +52,10 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 8px;
       height: 100%;
       min-width: 0;
+      overflow: hidden;
     }
 
     /* 左上角底圖：取消淡化與模糊 */
@@ -63,7 +64,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 250px;
+      height: 220px;
       object-fit: cover;
       object-position: center;
       opacity: 1 !important;
@@ -94,23 +95,24 @@
       border: none;
     }
 
-    /* 上方每日交代事項文字框：強制定義 36px 字級與行高 */
+    /* 上方每日交代事項文字框 */
     .daily-memo-box {
       position: relative;
       z-index: 1;
+      flex-shrink: 0;
       background: rgba(254, 252, 191, 0.95);
       border: 1px solid rgba(246, 224, 94, 0.8);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 10px 14px;
       box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-      font-size: 36px !important;
-      line-height: 1.3 !important;
+      font-size: 32px !important;
+      line-height: 1.25 !important;
       font-weight: bold;
       color: var(--text-dark);
       text-align: left;
       outline: none;
       transition: all 0.2s ease;
-      max-height: 25vh;
+      max-height: 22vh;
       overflow-y: auto;
     }
 
@@ -122,27 +124,30 @@
     .card-block {
       position: relative;
       z-index: 1;
+      flex-shrink: 1;
+      min-height: 0;
+      overflow-y: auto;
       background: var(--bg-main);
-      padding: 10px;
+      padding: 8px;
       border-radius: 12px;
       border: 1px solid var(--border-color);
       box-shadow: 0 4px 6px rgba(0,0,0,0.05);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       backdrop-filter: blur(8px);
     }
 
-    .header { background: var(--panel-bg); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); }
+    .header { background: var(--panel-bg); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-color); flex-shrink: 0; }
     .title-row { display: flex; justify-content: space-between; align-items: center; }
     .main-title { font-size: 14px; font-weight: bold; color: var(--text-dark); display: flex; align-items: center; gap: 6px; }
     .title-icon { display: inline-block; width: 10px; height: 10px; background: var(--accent-orange); border-radius: 2px; }
     .clock-display { font-family: monospace; font-size: 13px; font-weight: bold; color: var(--accent-orange); background: #FFFAF0; padding: 2px 6px; border-radius: 4px; border: 1px solid #FBD38D; }
 
-    .score-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-    .score-card { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 6px; padding: 4px 2px; text-align: center; }
+    .score-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; flex-shrink: 0; }
+    .score-card { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 6px; padding: 3px 2px; text-align: center; }
     .score-card .g-name { font-size: 11px; color: var(--text-muted); }
-    .score-card .g-pts { font-size: 16px; font-weight: bold; color: var(--accent-orange); line-height: 1.1; }
+    .score-card .g-pts { font-size: 15px; font-weight: bold; color: var(--accent-orange); line-height: 1.1; }
     .score-card .g-details { font-size: 9px; line-height: 1; }
     .detail-tag { display: block; margin-top: 1px; }
     .tag-pass { color: var(--accent-green); }
@@ -150,7 +155,7 @@
 
     .controls-bar { 
       background: var(--panel-bg); 
-      padding: 6px 10px; 
+      padding: 4px 8px; 
       border-radius: 6px; 
       border: 1px solid var(--border-color); 
       display: flex; 
@@ -159,6 +164,7 @@
       font-size: 11px; 
       color: var(--text-muted); 
       gap: 6px;
+      flex-shrink: 0;
     }
     .controls-left { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
     .controls-right { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -167,7 +173,7 @@
       background: #EDF2F7;
       color: var(--text-dark);
       border: 1px solid var(--border-color);
-      padding: 3px 6px;
+      padding: 2px 6px;
       border-radius: 4px;
       font-size: 11px;
       font-weight: bold;
@@ -176,7 +182,7 @@
     }
 
     .action-square-btn { 
-      padding: 3px 6px; 
+      padding: 2px 6px; 
       border-radius: 4px; 
       cursor: pointer; 
       font-size: 11px; 
@@ -184,7 +190,7 @@
       display: flex;
       align-items: center;
       gap: 3px;
-      line-height: 1.2;
+      line-height: 1.15;
       transition: all 0.2s;
     }
     .btn-icon { font-size: 13px; }
@@ -210,9 +216,9 @@
       border-color: #C53030; 
     }
 
-    .table-container { background: var(--panel-bg); border-radius: 8px; border: 1px solid var(--border-color); overflow: hidden; }
+    .table-container { background: var(--panel-bg); border-radius: 8px; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0; }
     table { width: 100%; border-collapse: collapse; text-align: center; table-layout: fixed; }
-    th, td { border: 1px solid var(--border-color); padding: 5px 2px; vertical-align: middle; }
+    th, td { border: 1px solid var(--border-color); padding: 3px 2px; vertical-align: middle; }
     
     .th-group { width: 42px; font-size: 11px; background: #EDF2F7; color: var(--text-dark); }
     .th-section-740 { background: #FEFCBF; color: #744210; font-size: 11px; font-weight: bold; }
@@ -226,8 +232,8 @@
       display: inline-block; 
       min-width: 80%;
       max-width: 95%; 
-      min-height: 16px;
-      line-height: 16px;
+      min-height: 15px;
+      line-height: 15px;
       vertical-align: middle;
       overflow: hidden; 
       text-overflow: ellipsis; 
@@ -244,7 +250,7 @@
     .group-label { font-weight: bold; font-size: 11px; color: var(--text-dark); }
 
     .check-cell { cursor: pointer; user-select: none; }
-    .check-box { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border: 1.5px solid #A0AEC0; border-radius: 3px; background: #FFFFFF; margin-right: 2px; vertical-align: middle; }
+    .check-box { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; border: 1.5px solid #A0AEC0; border-radius: 3px; background: #FFFFFF; margin-right: 2px; vertical-align: middle; }
     .check-cell.checked .check-box { background: var(--accent-orange); border-color: var(--accent-orange); }
     .check-cell.checked .check-box::after { content: '✓'; color: #FFF; font-size: 10px; font-weight: bold; }
     .cell-text { font-size: 11px; font-weight: 500; display: inline-block; vertical-align: middle; }
